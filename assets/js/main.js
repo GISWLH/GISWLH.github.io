@@ -119,8 +119,8 @@
       var f = b.getAttribute('data-filter'), n = 0;
       fbtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       document.querySelectorAll('.pub').forEach(function (p) {
-        var first = p.getAttribute('data-first') === '1', kind = p.getAttribute('data-kind');
-        var show = f === 'all' || (f === 'first' && first) || (f === 'co' && !first && kind === 'jour') || (f === 'pre' && kind === 'pre');
+        var first = p.getAttribute('data-first') === '1', kind = p.getAttribute('data-kind'), ns = p.getAttribute('data-ns') === '1';
+        var show = f === 'all' || (f === 'ns' && ns) || (f === 'first' && first) || (f === 'co' && !first && kind === 'jour') || (f === 'pre' && kind === 'pre');
         p.hidden = !show; if (show) n++;
       });
       document.querySelectorAll('.yr').forEach(function (y) { y.hidden = !y.querySelector('.pub:not([hidden])'); });
@@ -600,6 +600,7 @@
         'Y':[0x03,0x04,0x78,0x04,0x03], 'Z':[0x61,0x51,0x49,0x45,0x43]
       };
       var items = [
+        'SCIENCE',
         'NATURE GEOSCIENCE',
         'NATIONAL SCIENCE REVIEW',
         'ADVANCED SCIENCE',
@@ -609,7 +610,7 @@
         'AGRICULTURAL AND FOREST METEOROLOGY'
       ];
       var cols = [], colColors = [];
-      var palette = ['#0284C7', '#0D9488', '#E11D48', '#16A34A', '#7C3AED', '#D97706', '#0284C7'];
+      var palette = ['#E11D48', '#0284C7', '#0D9488', '#D97706', '#16A34A', '#7C3AED', '#0284C7', '#0D9488'];
       function pushSpace(n) { for (var i = 0; i < n; i++) { cols.push(0); colColors.push('#0D9488'); } }
       function writeWord(str, color) {
         for (var i = 0; i < str.length; i++) {
