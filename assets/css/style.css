@@ -56,6 +56,8 @@ html[lang="zh-CN"] .lang [lang="zh-CN"], html[lang="en"] .lang [lang="en"] {colo
   align-items: center; gap: 9%; padding-block: clamp(54px, 5.3vw, 80px) clamp(32px, 3vw, 50px);
 }
 h1 {display: flex; align-items: baseline; gap: .27em; font-size: clamp(48px, 5.65vw, 78px); letter-spacing: -.015em; word-spacing: .035em; line-height: 1}
+h1 [lang="en"] {text-shadow: .04em .04em #dcece5}
+.surname {color: var(--water)}
 h1 [lang="zh-CN"] {font: 500 .36em/1.3 var(--sans); color: var(--muted); letter-spacing: .06em; white-space: nowrap}
 .intro p {font-size: clamp(17px, 1.34vw, 19px); line-height: 1.68; margin-top: 14px; text-wrap: pretty}
 .intro p.t-zh {font-size: clamp(17px, 1.3vw, 18px); line-height: 1.95}
@@ -67,6 +69,7 @@ h1 [lang="zh-CN"] {font: 500 .36em/1.3 var(--sans); color: var(--muted); letter-
 .social a {color: var(--ink)}
 .social a:hover, .social .icon {color: var(--water)}
 .social .icon {font-size: 20px}
+.profile-art {position: relative; min-width: 0}
 .portrait {
   aspect-ratio: 4/5; overflow: hidden;
   --p: 6px;
@@ -78,13 +81,77 @@ h1 [lang="zh-CN"] {font: 500 .36em/1.3 var(--sans); color: var(--muted); letter-
   font-size: var(--p);
 }
 .portrait img {display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(2.23); transform-origin: 72% 50%}
-.lakeside {height: clamp(96px, 10vw, 174px); background: url("../img/lakeside.svg") center bottom / 100% 100% no-repeat}
+#motion {position: absolute; width: min(40%, 104px); left: -16%; bottom: -5%}
+#earth {display: block; width: 100%; height: auto; image-rendering: pixelated}
+#motion:is(:focus-visible, :hover)::after {
+  content: ""; position: absolute; bottom: 6%; right: 13%;
+  width: 5px; height: 11px; border-inline: 4px solid white;
+  background: var(--ink); box-shadow: 0 0 0 4px var(--ink);
+}
+html[data-motion="paused"] #motion:is(:focus-visible, :hover)::after {
+  width: 0; height: 0; border: 6px solid transparent; border-left: 10px solid white; border-right: none;
+}
+
+/* The foreground moves in steps on the same pixel grid as the landscape. */
+.lakeside {display: flex; justify-content: center; height: clamp(96px, 10vw, 174px); overflow: hidden}
+.lake {flex: none; width: 100%; height: 100%}
+.clouds {animation: drift 31s steps(48) -10s infinite alternate}
+.flock {animation: fly 27s linear -7s infinite}
+.wing {transform-box: fill-box; transform-origin: center; animation: flap 1.7s steps(1) infinite}
+.flock g:nth-child(2) .wing {animation-delay: -.6s}
+.flock g:nth-child(3) .wing {animation-delay: -1.3s}
+.ripples {animation: ripple 3.4s steps(6) -1s infinite alternate}
+.glints use {animation: glint 4.8s steps(4) infinite}
+.glints use:nth-child(2) {animation-delay: -2.5s}
+.glints use:nth-child(3) {animation-delay: -1.1s}
+.glints use:nth-child(4) {animation-delay: -3.8s}
+.crossing {animation: sail 29s steps(120) -14s infinite alternate}
+.boat {animation: bob 2.8s steps(1) infinite}
+.wake {animation: ripple 1.4s steps(3) infinite alternate}
+@keyframes drift {from {transform: translateX(-16px)} to {transform: translateX(32px)}}
+@keyframes fly {
+  0% {transform: translate(-40px, 4px); opacity: 0}
+  9%, 90% {opacity: 1}
+  36% {transform: translate(14px, -3px)}
+  68% {transform: translate(62px, 2px)}
+  100% {transform: translate(110px, -4px); opacity: 0}
+}
+@keyframes flap {
+  0%, 60%, 100% {transform: scaleY(1)}
+  15%, 45% {transform: scaleY(.5)}
+  30% {transform: scaleY(-1)}
+}
+@keyframes ripple {from {transform: translateX(-2px); opacity: .48} to {transform: translateX(2px); opacity: .98}}
+@keyframes glint {0%, 45%, 100% {opacity: 0} 20% {opacity: 1}}
+@keyframes sail {from {transform: translateX(-60px)} to {transform: translateX(60px)}}
+@keyframes bob {50% {transform: translateY(1px)}}
+
+/* Small characters from the original homepage. */
+#publications {--sprite: url("../img/publications.svg")}
+#studio {--sprite: url("../img/studio.svg")}
+#cv {--sprite: url("../img/cv.svg")}
+#contact {--sprite: url("../img/contact.svg")}
+h2 {display: flex; align-items: center; gap: 14px}
+h2::before {
+  content: ""; flex: none; width: 36px; height: 44px;
+  background: var(--sprite) center / contain no-repeat;
+  animation: hop 7s steps(3) infinite;
+}
+.mark:hover .mark-avatar {animation: hop 3.6s steps(3)}
+@keyframes hop {
+  0%, 10%, 100% {transform: translateY(0)}
+  4% {transform: translateY(-4px)}
+  7% {transform: translateY(-3px)}
+}
+html:not([data-motion="running"]) :is(.lake *, .mark-avatar),
+html:not([data-motion="running"]) h2::before {animation-play-state: paused}
 
 /* Papers */
 .section {padding-block: clamp(46px, 5vw, 70px)}
 .section + .section, footer {border-top: 1px solid var(--line)}
 #publications {padding-top: clamp(36px, 3.6vw, 58px)}
 .heading, .tools, footer {display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px}
+.heading {align-items: center}
 .heading p, .metrics-note, footer {color: var(--muted); font-size: 16px}
 .tools {margin-top: 22px; border-bottom: 1px solid var(--line); line-height: 1.4; font-size: 16px}
 #pub-select {display: none}
@@ -178,14 +245,19 @@ footer {padding-block: 26px 42px}
   .intro {display: contents}
   h1 {grid-column: 1; grid-row: 1; flex-direction: column; gap: .22em; font-size: 8.1vw}
   h1 [lang="zh-CN"] {font-size: clamp(20px, 4vw, 26px)}
-  .portrait {grid-column: 2; grid-row: 1; --p: 3px}
+  .profile-art {grid-column: 2; grid-row: 1}
+  .portrait {--p: 3px}
+  #motion {width: max(54px, 47%); left: -24%; bottom: -10%}
   .portrait img {transform: scale(2.42)}
   .intro p, .social {grid-column: 1 / -1}
   .intro p:nth-of-type(-n+2) {margin-top: 22px}
   .intro p {line-height: 1.6}
   .intro p.t-zh {line-height: 1.8}
   .social {margin-top: 20px}
-  .lakeside {height: 82px; background-size: max(100%, 530px) 100%}
+  .lakeside {height: 82px}
+  .lake {min-width: 492px}
+  h2 {gap: 10px}
+  h2::before {width: 30px; height: 37px}
   .yr {display: block; padding-top: 22px}
   .yr-n {position: static; margin-bottom: 14px; font-size: 23px}
   .pub-title {font-size: 18px}
@@ -199,6 +271,7 @@ footer {padding-block: 26px 42px}
   .certs {columns: 1}
 }
 @media (max-width: 640px) {
+  .sun, .boat, .wake, .wing {transform-box: fill-box; transform-origin: center; scale: 1.45 1}
   .mast .wrap {min-height: 64px}
   .mark-avatar svg {width: 32px; height: 32px}
   .mark {font-size: 21px; gap: 8px}
@@ -234,7 +307,7 @@ footer {padding-block: 26px 42px}
   html {scroll-behavior: smooth}
 }
 @media print {
-  .mast, .tools, .copy, .more, .lakeside, footer {display: none}
+  .mast, .tools, .copy, .more, .lakeside, #motion, footer {display: none}
   .yr[hidden], .pub[hidden] {display: block !important}
   .yr-n {position: static}
   .pub, .project {break-inside: avoid}

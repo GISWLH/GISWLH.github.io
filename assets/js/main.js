@@ -98,6 +98,7 @@
     root.dataset.lang = zh ? 'zh' : 'en';
     root.lang = zh ? 'zh-CN' : 'en';
     language.setAttribute('aria-pressed', String(zh));
+    labelMotion();
     translateOptions();
     filterBy(selector.value);
     try { localStorage.setItem('lang', root.dataset.lang); } catch {}
@@ -121,4 +122,127 @@
       }
     });
   });
+  // The miniature globe doubles as the motion control for the whole page.
+  const motion = document.getElementById('motion');
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const earth = document.getElementById('earth');
+  const ctx = earth.getContext('2d');
+  let running = !preference.matches;
+  let visible = true;
+  let clock = 0;
+  let timer;
+  let drawEarth;
+
+  function labelMotion() {
+    const en = running ? 'Pause animations' : 'Play animations';
+    const zh = running ? '暂停动画' : '播放动画';
+    motion.title = root.dataset.lang === 'zh' ? zh : en;
+    motion.setAttribute('aria-label', motion.title);
+  }
+
+  function updateMotion() {
+    labelMotion();
+    root.dataset.motion = running ? 'running' : 'paused';
+    clearInterval(timer);
+    if (running && visible && !document.hidden && drawEarth) {
+      timer = setInterval(() => {
+        clock += .1;
+        drawEarth(clock);
+      }, 100);
+    }
+  }
+  motion.addEventListener('click', () => {
+    running = !running;
+    updateMotion();
+  });
+  preference.addEventListener('change', () => {
+    running = !preference.matches;
+    updateMotion();
+  });
+  document.addEventListener('visibilitychange', updateMotion);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateMotion();
+    }).observe(earth);
+  }
+  updateMotion();
+
+  // Project the land mask onto a small sphere once. Only longitude changes per frame.
+  function globe(mask) {
+    const land = ['#407c70', '#62a47a', '#93c984', '#c0dd8d'];
+    const sea = ['#225375', '#247897', '#37a6b7', '#75ccd0'];
+    const ink = '#1a4855';
+    const paper = '#fbfcf9';
+    const pixels = [];
+    const tau = 2 * Math.PI;
+    const tilt = .36;
+    const sin = Math.sin(tilt), cos = Math.cos(tilt);
+    for (let y = 3; y < 39; y++) {
+      for (let x = 8; x < 44; x++) {
+        const u = (x + .5 - 26) / 16, v = (21 - y - .5) / 16;
+        const radius = Math.hypot(u, v);
+        if (radius > 1.12) continue;
+        if (radius > 1) {
+          pixels.push({x, y, color: radius > 1.055 ? paper : ink});
+          continue;
+        }
+        const z = Math.sqrt(1 - radius * radius);
+        const lat = Math.asin(v * cos + z * sin);
+        const lon = Math.atan2(u, z * cos - v * sin);
+        const light = .8 * z - .42 * u + .42 * v;
+        const shade = Math.max(0, Math.min(3, Math.floor(3.7 * light + .16 * ((x + y) % 2))));
+        pixels.push({x, y, shade, col: Math.floor(180 + lon * 360 / tau),
+          row: Math.floor(90 - lat * 360 / tau), color: lat > 1.38 ? '#dff6eb' : null});
+      }
+    }
+    function rect(x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, w, h);
+    }
+    function satellite(angle) {
+      const x = Math.round(26 + 20 * Math.cos(angle));
+      const y = Math.round(21 - 9 * Math.cos(angle) + 6 * Math.sin(angle));
+      rect(x - 6, y - 3, 12, 6, paper);
+      rect(x - 5, y - 2, 10, 4, ink);
+      rect(x - 4, y - 1, 2, 2, '#69b7dc');
+      rect(x + 2, y - 1, 2, 2, '#69b7dc');
+      rect(x - 1, y - 3, 2, 1, ink);
+      rect(x - 1, y - 2, 2, 4, '#f7bc60');
+      rect(x - 1, y - 2, 2, 1, '#fff0ae');
+    }
+    return seconds => {
+      const angle = tau * seconds / 13 + .24;
+      const behind = Math.sin(angle) < 0;
+      const offset = Math.floor(105 + seconds * 12);
+      ctx.clearRect(0, 0, 52, 42);
+      if (behind) satellite(angle);
+      for (const {x, y, col, row, color, shade} of pixels) {
+        const palette = !color && mask && mask[4 * (360 * row + (col + offset) % 360)] < 128 ? land : sea;
+        rect(x, y, 1, 1, color || palette[shade]);
+      }
+      if (!behind) satellite(angle);
+    };
+  }
+
+  if (ctx) {
+    const image = new Image();
+    image.onload = image.onerror = () => {
+      let mask;
+      if (image.naturalWidth) {
+        const map = document.createElement('canvas');
+        map.width = 360;
+        map.height = 180;
+        const source = map.getContext('2d');
+        source.drawImage(image, 0, 0, 360, 180);
+        // Local file previews can block pixel reads. Keep the satellite and control usable.
+        try { mask = source.getImageData(0, 0, 360, 180).data; } catch {}
+      }
+      drawEarth = globe(mask);
+      drawEarth(0);
+      motion.hidden = false;
+      updateMotion();
+    };
+    image.src = 'assets/img/land-mask.jpg';
+  }
 })();

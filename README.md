@@ -9,7 +9,7 @@
 ## 页面内容
 
 - 水文与气候研究方向，包括次季节至季节预测、GRACE、蒸散发及物理约束模型。
-- 首页展示个人照片、研究简介、常用学术链接和像素山水插画。
+- 首页展示个人照片、研究简介、常用学术链接和动态像素山水。点击照片左下角的地球即可暂停或继续动画，系统开启“减少动态效果”时默认静止。
 - 论文默认显示最近 6 条，可查看全部记录，按署名、期刊和文献类型筛选，或展开期刊指标及来源。
 - 开源项目包括中科苍龙、WeatherAI 和 Transformer_GRACE。
 - 履历收录教育经历、获奖与官方报道、学术报告、服务及证书。页末提供联系方式。
@@ -20,7 +20,7 @@
 | --- | --- |
 | [index.html](index.html) | 页面结构、中英文文案和学术内容 |
 | [assets/css/style.css](assets/css/style.css) | 页面布局、配色与响应式样式 |
-| [assets/js/main.js](assets/js/main.js) | 语言切换、导航、论文筛选和复制功能 |
+| [assets/js/main.js](assets/js/main.js) | 语言切换、导航、论文筛选、复制功能与像素地球动画 |
 | [assets/img](assets/img) | 个人照片、像素山水图、图标与分享图 |
 | [robots.txt](robots.txt)、[sitemap.xml](sitemap.xml) | 搜索引擎抓取入口 |
 

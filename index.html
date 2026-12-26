@@ -14,21 +14,21 @@
 <meta property="og:title" content="Longhao Wang 王龙浩 · AI for Hydrology &amp; Climate">
 <meta property="og:description" content="Longhao Wang (王龙浩), PhD candidate at IGSNRR, Chinese Academy of Sciences. AI for hydrology and climate: sub-seasonal to seasonal (S2S) prediction, GRACE, evapotranspiration and physically constrained models.">
 <meta property="og:url" content="https://giswlh.github.io/">
-<meta property="og:image" content="https://giswlh.github.io/assets/img/og.png?v=20261226">
+<meta property="og:image" content="https://giswlh.github.io/assets/img/og.png?v=20261226b">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN">
 <meta property="profile:first_name" content="Longhao"><meta property="profile:last_name" content="Wang">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Longhao Wang 王龙浩 · AI for Hydrology &amp; Climate">
 <meta name="twitter:description" content="Longhao Wang (王龙浩), PhD candidate at IGSNRR, Chinese Academy of Sciences. AI for hydrology and climate: sub-seasonal to seasonal (S2S) prediction, GRACE, evapotranspiration and physically constrained models.">
-<meta name="twitter:image" content="https://giswlh.github.io/assets/img/og.png?v=20261226">
+<meta name="twitter:image" content="https://giswlh.github.io/assets/img/og.png?v=20261226b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/pixelify-700.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plex-sans-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plex-sans-400.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=20261226">
+<link rel="stylesheet" href="assets/css/style.css?v=20261226b">
 <script>try{if(localStorage.getItem('lang')==='zh'){document.documentElement.dataset.lang='zh';document.documentElement.lang='zh-CN'}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Longhao Wang", "alternateName": "王龙浩", "image": "https://giswlh.github.io/assets/img/longhao-wang.webp", "jobTitle": "PhD Candidate", "url": "https://giswlh.github.io/", "email": "mailto:wanglonghao0857@igsnrr.ac.cn", "affiliation": {"@type": "Organization", "name": "Institute of Geographic Sciences and Natural Resources Research, Chinese Academy of Sciences"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Hohai University"}, "knowsAbout": ["Hydrology", "Climate prediction", "Sub-seasonal to seasonal prediction", "Sea surface temperature", "GRACE", "Evapotranspiration", "Deep learning"], "sameAs": ["https://orcid.org/0000-0002-4642-4701", "https://scholar.google.com/citations?user=ei3oenUAAAAJ", "https://www.researchgate.net/profile/Longhao-Wang", "https://github.com/GISWLH", "https://huggingface.co/LonghaoWang", "https://www.kaggle.com/giswlh", "https://www.linkedin.com/in/longhao-wang-856a19354/", "https://canglong.earth"]}</script>
 </head>
@@ -78,7 +78,7 @@
 <main id="main">
 <section class="cover wrap" id="research" aria-labelledby="name">
   <div class="intro">
-    <h1 id="name"><span lang="en">Longhao Wang</span> <span lang="zh-CN">王龙浩</span></h1>
+    <h1 id="name"><span lang="en">Longhao <span class="surname">Wang</span></span> <span lang="zh-CN">王龙浩</span></h1>
     <p class="t-en">I’m a PhD candidate in physical geography at the Chinese Academy of Sciences. My advisor is Prof. Yongqiang Zhang at the Institute of Geographic Sciences and Natural Resources Research.</p>
     <p class="t-zh" lang="zh-CN">我在中国科学院地理科学与资源研究所攻读自然地理学博士学位，师从张永强研究员。</p>
     <p class="t-en">I help develop <a href="https://canglong.earth" target="_blank" rel="noopener">CAS-Canglong</a>, an AI model that forecasts sea surface temperature and rainfall weeks to months ahead. I use satellite data to study drought, evapotranspiration and water storage on land.</p>
@@ -90,11 +90,60 @@
       <a href="https://orcid.org/0000-0002-4642-4701" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a>
     </div>
   </div>
-  <div class="portrait">
-    <img src="assets/img/longhao-wang.webp" width="1080" height="1440" alt="Longhao Wang 王龙浩" fetchpriority="high">
+  <div class="profile-art">
+    <div class="portrait">
+      <img src="assets/img/longhao-wang.webp" width="1080" height="1440" alt="Longhao Wang 王龙浩" fetchpriority="high">
+    </div>
+    <button type="button" id="motion" hidden>
+      <canvas id="earth" width="52" height="42" aria-hidden="true"></canvas>
+    </button>
   </div>
 </section>
-<div class="lakeside" aria-hidden="true"></div>
+<div class="lakeside" aria-hidden="true">
+  <svg class="lake" viewBox="0 0 640 64" preserveAspectRatio="none" shape-rendering="crispEdges">
+    <defs>
+      <g id="cloud">
+        <path fill="#e1eeeb" d="M0 6h3V4h4V2h3V0h7v2h3v2h5v2h4v2H0Z"/>
+        <path fill="#c9e0de" d="M0 7h19v1H0zm23 0h6v1h-6zm8 0h4v1h-4z"/>
+      </g>
+      <path id="gull" d="M0 0h2v1h1v1h1V1h1V0h2v1H6v1H5v1H2V2H1V1H0Z"/>
+      <path id="spark" d="M-2 0h2v-2h1v2h2v1H1v2H0V1h-2Z"/>
+    </defs>
+    <g transform="translate(407 10)"><g class="sun">
+      <path fill="#f6c876" d="M5 0h8v1h2v2h2v2h1v8h-1v2h-2v2h-2v1H5v-1H3v-2H1v-2H0V5h1V3h2V1h2Z"/>
+      <path fill="#ffe3a3" d="M5 1h7v1h3v2h1v5H1V5h1V3h3Z"/>
+      <path fill="#fff1cf" d="M2 11h14v1H2zm2 3h8v1H4z"/>
+    </g></g>
+    <g class="clouds">
+      <use href="#cloud" x="140" y="6"/><use href="#cloud" x="391" y="15"/>
+      <path fill="#deece9" d="M180 17h21v1h-21zm112 4h8v-2h5v-2h9v2h6v1h8v2h-36zm177-15h5V4h10v2h6v2h-21z"/>
+    </g>
+    <image href="assets/img/lakeside.svg?v=2" width="640" height="64" preserveAspectRatio="none"/>
+    <g class="flock" fill="#497d7c">
+      <g transform="translate(222 12)"><use class="wing" href="#gull"/></g>
+      <g transform="translate(236 7)"><use class="wing" href="#gull"/></g>
+      <g transform="translate(246 15)"><use class="wing" href="#gull"/></g>
+    </g>
+    <g class="ripples">
+      <path fill="#fff9df" d="M410 45h14v1h-14zm-4 3h20v1h-20zm4 3h9v1h-9zm5 3h8v1h-8zm-4 2h6v1h-6z"/>
+      <path fill="#fff" d="M88 53h26v1H88zm54-5h13v1h-13zm61 2h35v1h-35zm69-5h12v1h-12zm-18 9h22v1h-22zm87-6h31v1h-31zm115 4h20v1h-20zm63-5h17v1h-17zm44 7h25v1h-25z"/>
+    </g>
+    <g class="glints" fill="#fffcf2">
+      <use href="#spark" x="179" y="51"/><use href="#spark" x="268" y="48"/>
+      <use href="#spark" x="424" y="52"/><use href="#spark" x="501" y="50"/>
+    </g>
+    <g class="crossing">
+      <g class="boat">
+        <path fill="#325e61" d="M349 29h1v19h-1zm-10 18h21v1h-2v2h-2v1h-13v-1h-2v-2h-2Z"/>
+        <path fill="#669994" d="M348 33h1v13h-9v-2h1v-2h1v-2h2v-2h1v-2h2v-2h1z"/>
+        <path fill="#f4ba68" d="M351 34h1v2h1v2h1v2h2v2h1v2h1v2h-7Z"/>
+        <path fill="#ee8c51" d="M350 29h6v1h-2v1h-4zm1 15h7v2h-7Z"/>
+        <path fill="#fcf7dc" d="M347 38h1v7h-5v-2h2v-3h2zm5 1h1v2h1v2h-2z"/>
+      </g>
+      <path class="wake" fill="#8bb9b3" d="M343 52h13v1h-13zm3 2h7v1h-7zm-2 2h5v1h-5z"/>
+    </g>
+  </svg>
+</div>
 <section class="section wrap" id="publications">
   <div class="heading">
     <h2><span class="t-en">Publications</span><span class="t-zh" lang="zh-CN">论文</span></h2>
@@ -451,6 +500,6 @@
   <span>© 2026 Longhao Wang</span>
   <a href="#top"><span class="t-en">Back to top</span><span class="t-zh" lang="zh-CN">回到顶部</span> ↑</a>
 </footer>
-<script src="assets/js/main.js?v=20261226" defer></script>
+<script src="assets/js/main.js?v=20261226b" defer></script>
 </body>
 </html>
