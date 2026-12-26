@@ -204,8 +204,14 @@ details[open] summary {margin-bottom: 22px}
 .what {font-weight: 600; color: var(--ink)}
 .note {color: var(--muted)}
 .reviewer span:not(:last-child)::after {content: ", "}
-.certs {margin-top: 14px; columns: 2; column-gap: 40px}
-.certs li {break-inside: avoid; margin-bottom: 10px}
+#certs summary, .cert-logos {display: flex; align-items: center}
+.cert-logos {gap: 10px; margin-left: 16px; color: var(--ink)}
+.cert-logos .icon {width: 22px; height: 18px}
+#certs[open] .cert-logos {display: none}
+.certs {margin-top: 20px; columns: 2; column-gap: 40px}
+.certs li {break-inside: avoid; padding-bottom: 14px}
+.certs a {display: flex; width: fit-content; align-items: flex-start; gap: 12px; line-height: 1.5}
+.certs .icon {width: 28px; height: 22px; margin-top: 2px; color: var(--ink)}
 .mail-row {margin: -6px 0 14px}
 #mail-primary {font-size: clamp(19px, 2.2vw, 28px); font-weight: 500; overflow-wrap: anywhere}
 #contact .links {margin-top: 24px}
