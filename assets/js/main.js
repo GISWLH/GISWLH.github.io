@@ -122,6 +122,7 @@
       }
     });
   });
+
   // The miniature globe doubles as the motion control for the whole page.
   const motion = document.getElementById('motion');
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -133,6 +134,36 @@
   let timer;
   let drawEarth;
 
+  // Space the glints out by both time and distance. No animation loop is needed.
+  const mouse = window.matchMedia('(hover: hover) and (pointer: fine) and (forced-colors: none)');
+  const sparks = document.createElement('div');
+  sparks.className = 'pointer-fx';
+  sparks.setAttribute('aria-hidden', 'true');
+  sparks.addEventListener('animationend', event => event.target.remove());
+  let lastX = 0, lastY = 0, lastTime = 0;
+
+  function sparkle(event) {
+    if (!running || !mouse.matches || event.pointerType !== 'mouse' || event.buttons) return;
+    const {clientX: x, clientY: y, timeStamp} = event;
+    const click = event.type === 'pointerup';
+    if (click) {
+      if (event.button !== 0 || !window.getSelection().isCollapsed) return;
+    } else {
+      if (timeStamp - lastTime < 75 || Math.hypot(x - lastX, y - lastY) < 52) return;
+      lastX = x;
+      lastY = y;
+      lastTime = timeStamp;
+    }
+    if (!sparks.isConnected) document.body.append(sparks);
+    const pixel = document.createElement('i');
+    if (click) pixel.className = 'burst';
+    pixel.style.left = Math.round(x - 2) + 'px';
+    pixel.style.top = Math.round(y - 2) + 'px';
+    sparks.append(pixel);
+  }
+  document.addEventListener('pointermove', sparkle, {passive: true});
+  document.addEventListener('pointerup', sparkle, {passive: true});
+
   function labelMotion() {
     const en = running ? 'Pause animations' : 'Play animations';
     const zh = running ? '暂停动画' : '播放动画';
@@ -143,6 +174,7 @@
   function updateMotion() {
     labelMotion();
     root.dataset.motion = running ? 'running' : 'paused';
+    if (!running) sparks.replaceChildren();
     clearInterval(timer);
     if (running && visible && !document.hidden && drawEarth) {
       timer = setInterval(() => {
