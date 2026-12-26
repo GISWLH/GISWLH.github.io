@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="36" viewBox="0 0 64 18" shape-rendering="crispEdges">
+  <defs>
+    <g id="head">
+      <path fill="#192b38" d="M5 0h7v1h1v1h1v2h1v4h-1v1h-1v1H5V9H4V8H3V2h1V1h1Z"/>
+      <path fill="#2b4052" d="M5 1h7v1h1v1H6v1H5v1H4V2h1Z"/>
+      <path fill="#53707d" d="M6 1h2v1H6zM5 2h1v1H5z"/>
+      <path fill="#ffd6a6" d="M7 3h6v1h1v1H6V4h1zM5 5h1v3H4V6h1zM10 5h1v1h-1zm0 2h1v1h-1zM5 8h8v1H5Z"/>
+      <path fill="#fff" d="M7 6h2v1H7zm5 0h2v1h-2z"/>
+      <path fill="#8edbd1" d="M7 6h1v1H7zm5 0h1v1h-1z"/>
+      <path fill="#ef9274" d="M6 8h1v1H6zm6 0h1v1h-1z"/>
+      <path fill="#192b38" d="M10 8h1v1h-1z"/>
+    </g>
+    <g id="body">
+      <path fill="#192b38" d="M4 10h9v5H4zM3 11h1v3H3z"/>
+      <path fill="#efad53" d="M4 11h2v3H4z"/>
+      <path fill="#188886" d="M7 10h5v4H7z"/>
+      <path fill="#65cead" d="M9 10h2v1H9zm-1 1h1v2H8z"/>
+      <path fill="#fffdf2" d="M6 10h2v2H6zm5 0h1v2h-1z"/>
+    </g>
+    <g id="stride">
+      <path fill="#192b38" d="M5 14h8v2h2v2h-4v-1h-1v-1H8v1H6v1H3v-3h2z"/>
+      <path fill="#426275" d="M5 15h3v1H5zm5 0h2v1h-2zm2 1h1v1h-1z"/>
+    </g>
+  </defs>
+  <!-- Standing -->
+  <use href="#head"/><use href="#body"/>
+  <path fill="#192b38" d="M6 14h6v2h1v2H9v-2H8v2H5v-2h1zm6-3h2v3h-2z"/>
+  <path fill="#426275" d="M6 15h2v2H6zm4 0h2v2h-2z"/>
+  <path fill="#ffd6a6" d="M6 12h2v2H6zm6 0h1v1h-1z"/>
+  <!-- Arms swing in opposite directions on each stride. -->
+  <g transform="translate(16 0)">
+    <use href="#stride"/><use href="#body"/><use href="#head" x="1"/>
+    <path fill="#192b38" d="M12 10h3v3h-3zm-9 2h4v3H3z"/>
+    <path fill="#fffdf2" d="M5 11h2v2H5zm7 0h1v1h-1z"/>
+    <path fill="#ffd6a6" d="M4 13h2v1H4zm9-2h1v1h-1z"/>
+  </g>
+  <g transform="translate(32 1)">
+    <use href="#body"/><use href="#head"/>
+    <path fill="#192b38" d="M6 14h6v2h1v1H8v-1H6z"/>
+    <path fill="#426275" d="M8 15h3v1H8z"/>
+    <path fill="#ffd6a6" d="M7 12h2v2H7z"/>
+  </g>
+  <g transform="translate(48 0)">
+    <use href="#stride"/><use href="#body"/><use href="#head" x="1"/>
+    <path fill="#192b38" d="M7 12h6v2H7z"/>
+    <path fill="#fffdf2" d="M7 11h2v2H7z"/>
+    <path fill="#ffd6a6" d="M9 11h2v2H9z"/>
+    <path fill="#426275" d="M6 15h2v1H6z"/>
+  </g>
+</svg>

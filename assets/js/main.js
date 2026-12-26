@@ -134,35 +134,73 @@
   let timer;
   let drawEarth;
 
-  // Space the glints out by both time and distance. No animation loop is needed.
+  // The companion follows the real cursor without intercepting clicks or selection.
   const mouse = window.matchMedia('(hover: hover) and (pointer: fine) and (forced-colors: none)');
-  const sparks = document.createElement('div');
-  sparks.className = 'pointer-fx';
-  sparks.setAttribute('aria-hidden', 'true');
-  sparks.addEventListener('animationend', event => event.target.remove());
-  let lastX = 0, lastY = 0, lastTime = 0;
+  const effects = document.createElement('div');
+  const companion = document.createElement('span');
+  effects.className = 'pointer-fx';
+  effects.setAttribute('aria-hidden', 'true');
+  companion.className = 'companion';
+  effects.append(companion);
+  let lastX, settle;
 
-  function sparkle(event) {
-    if (!running || !mouse.matches || event.pointerType !== 'mouse' || event.buttons) return;
-    const {clientX: x, clientY: y, timeStamp} = event;
-    const click = event.type === 'pointerup';
-    if (click) {
-      if (event.button !== 0 || !window.getSelection().isCollapsed) return;
-    } else {
-      if (timeStamp - lastTime < 75 || Math.hypot(x - lastX, y - lastY) < 52) return;
-      lastX = x;
-      lastY = y;
-      lastTime = timeStamp;
+  function hideCompanion() {
+    clearTimeout(settle);
+    effects.remove();
+    effects.replaceChildren(companion);
+    lastX = undefined;
+  }
+
+  function followPointer(event) {
+    if (!running || !mouse.matches) return;
+    if (event.pointerType !== 'mouse' || event.buttons) {
+      if (effects.isConnected) hideCompanion();
+      return;
     }
-    if (!sparks.isConnected) document.body.append(sparks);
+    const {clientX: x, clientY: y} = event;
+    const click = event.type === 'pointerup';
+    if (click && (event.button !== 0 || !window.getSelection().isCollapsed)) return;
+
+    const right = x < innerWidth - 58;
+    const left = Math.round(x + (right ? 20 : -52));
+    const top = Math.round(y + (y < 52 ? 20 : -44));
+    companion.style.transform = 'translate(' + left + 'px,' + top + 'px)';
+    companion.classList.remove('reading');
+    companion.classList.toggle('walking', !click && lastX !== undefined);
+    if (lastX === undefined || Math.abs(x - lastX) > 1) {
+      companion.classList.toggle('left', lastX === undefined ? right : x < lastX);
+    }
+    lastX = x;
+    if (!effects.isConnected) document.body.append(effects);
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      companion.classList.remove('walking');
+      companion.classList.toggle('left', right);
+      const under = document.elementFromPoint(left + 16, top + 18);
+      if (under?.closest('p, h1, h2, h3, h4, a, button, li, summary, select, .tools, footer')) {
+        companion.classList.add('reading');
+      }
+    }, 180);
+
+    if (!click) return;
+    companion.animate([{translate: '0 0'}, {translate: '0 -8px'}, {translate: '0 0'}],
+      {duration: 300, easing: 'steps(6)'});
     const pixel = document.createElement('i');
-    if (click) pixel.className = 'burst';
+    pixel.className = 'burst';
     pixel.style.left = Math.round(x - 2) + 'px';
     pixel.style.top = Math.round(y - 2) + 'px';
-    sparks.append(pixel);
+    pixel.addEventListener('animationend', () => pixel.remove(), {once: true});
+    effects.append(pixel);
   }
-  document.addEventListener('pointermove', sparkle, {passive: true});
-  document.addEventListener('pointerup', sparkle, {passive: true});
+  document.addEventListener('pointermove', followPointer, {passive: true});
+  document.addEventListener('pointerup', followPointer, {passive: true});
+  document.addEventListener('pointerout', event => {
+    if (!event.relatedTarget) hideCompanion();
+  });
+  document.addEventListener('pointercancel', hideCompanion);
+  window.addEventListener('blur', hideCompanion);
+  window.addEventListener('resize', hideCompanion);
+  mouse.addEventListener('change', hideCompanion);
 
   function labelMotion() {
     const en = running ? 'Pause animations' : 'Play animations';
@@ -174,7 +212,7 @@
   function updateMotion() {
     labelMotion();
     root.dataset.motion = running ? 'running' : 'paused';
-    if (!running) sparks.replaceChildren();
+    if (!running || document.hidden) hideCompanion();
     clearInterval(timer);
     if (running && visible && !document.hidden && drawEarth) {
       timer = setInterval(() => {
