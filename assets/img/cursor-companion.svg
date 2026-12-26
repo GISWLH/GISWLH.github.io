@@ -1,50 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="36" viewBox="0 0 64 18" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="56" viewBox="0 0 128 28" shape-rendering="crispEdges" fill="#152939">
+  <style>
+    .land {animation: spin 16s steps(30) infinite}
+    @keyframes spin {to {transform: translateX(-30px)}}
+  </style>
   <defs>
+    <!-- The globe is twelve pixels across. A strip of land passes behind its rim. -->
+    <clipPath id="ocean">
+      <path d="M4 1h4v1h2v2h1v4h-1v2H8v1H4v-1H2V8H1V4h1V2h2Z"/>
+    </clipPath>
+    <g id="continents">
+      <path fill="#84cf72" d="M0 1h9v1H8v2H6v1H4v1H3V5H1V4H0zm5 5h3v1h2v2H8v1H7v2H6V9H5zm8-4h2V1h13v2h-2v2h-2v2h-2V5h-2v2h-1V5h-2v1h-1V4h-3zm0 4h4v1h1v1h-1v2h-1v1h-2V9h-2V7h1zm10 2h4v2h-4z"/>
+      <path fill="#c6e97f" d="M1 2h5v1H4v1H2V3H1zm4 4h2v1H5zm8-4h6v1h-3v1h-2V3h-1zm0 4h2v1h-2z"/>
+      <path fill="#39997a" d="M7 8h2v1H8v1H7zm7 1h2v2h-2zm8-4h2v1h-2zm3 4h2v1h-2z"/>
+    </g>
+    <g id="earth">
+      <path d="M4 0h4v1h2v1h1v2h1v4h-1v2h-1v1H8v1H4v-1H2v-1H1V8H0V4h1V2h1V1h2Z"/>
+      <g clip-path="url(#ocean)">
+        <path fill="#1877b1" d="M0 0h12v12H0z"/>
+        <path fill="#43b5e3" d="M0 0h8v2h1v4H8v2H6v1H0Z"/>
+        <g class="land"><use href="#continents"/><use href="#continents" x="30"/></g>
+        <path fill="#174776" opacity=".38" d="M9 2h2v9H3v-1h4V9h1V8h1V6h1V4H9Z"/>
+        <path fill="#d6fcff" d="M4 1h3v1H4zM2 3h1v2H2zm2 7h3v1H4z"/>
+      </g>
+    </g>
+    <!-- Swept hair, a turned collar and a gold scarf. -->
     <g id="head">
-      <path fill="#192b38" d="M5 0h7v1h1v1h1v2h1v4h-1v1h-1v1H5V9H4V8H3V2h1V1h1Z"/>
-      <path fill="#2b4052" d="M5 1h7v1h1v1H6v1H5v1H4V2h1Z"/>
-      <path fill="#53707d" d="M6 1h2v1H6zM5 2h1v1H5z"/>
-      <path fill="#ffd6a6" d="M7 3h6v1h1v1H6V4h1zM5 5h1v3H4V6h1zM10 5h1v1h-1zm0 2h1v1h-1zM5 8h8v1H5Z"/>
-      <path fill="#fff" d="M7 6h2v1H7zm5 0h2v1h-2z"/>
-      <path fill="#8edbd1" d="M7 6h1v1H7zm5 0h1v1h-1z"/>
-      <path fill="#ef9274" d="M6 8h1v1H6zm6 0h1v1h-1z"/>
-      <path fill="#192b38" d="M10 8h1v1h-1z"/>
+      <path d="M3 5H1V4h3V3h2V2H5V1h4v1h1V1h3v1h2v1h1v2h1v2h-2v4h1v1h-1v2h-2v1H7v-1H5v-1H3v-2H2V9H1V8h1V6h1Z"/>
+      <path fill="#283e55" d="M3 5h3V4h2V3h3V2h2v1h1v1h1v1h-4v1H9v1H6v2H4V8H3V7h1V6H3z"/>
+      <path fill="#44617b" d="M4 5h3V4h2V3h2v1h-1v1H8v1H4zm8-2h1v1h-1Z"/>
+      <path fill="#7898ab" d="M5 5h2v1H5zm3-1h1v1H8z"/>
+      <path fill="#e99869" d="M11 6h2v1h1v4h1v1h-1v1h-1v1H9v-1H7v-2H6v1H5v-2h2v1h1V9h2V8h1Z"/>
+      <path fill="#ffdbaf" d="M12 6h1v1h1v4h1v1h-1v1h-1v1h-3v-1H8v-2h1v-1h1V9h1V8h1Z"/>
+      <path d="M10 8h2v1h2v1h-1v2h-2v-2h1V9h-2zm2 5h2v1h-2Z"/>
+      <path fill="#fff" d="M10 10h1v2h-1zm2 0h1v1h-1z"/>
+      <path fill="#e88d70" d="M8 12h2v1H8z"/>
     </g>
-    <g id="body">
-      <path fill="#192b38" d="M4 10h9v5H4zM3 11h1v3H3z"/>
-      <path fill="#efad53" d="M4 11h2v3H4z"/>
-      <path fill="#188886" d="M7 10h5v4H7z"/>
-      <path fill="#65cead" d="M9 10h2v1H9zm-1 1h1v2H8z"/>
-      <path fill="#fffdf2" d="M6 10h2v2H6zm5 0h1v2h-1z"/>
+    <g id="coat">
+      <path d="M6 14h7v1h2v3h1v5h-2v1H4v-2H3v-3h1v-3h2z"/>
+      <path fill="#126e71" d="M6 15h6v1h2v3h1v3h-3v1H5v-4h1Z"/>
+      <path fill="#36b29e" d="M6 17h3v3H8v2H5v-2h1zm7 0h1v3h-1z"/>
+      <path fill="#effcf5" d="M10 16h3v2h-1v3h-1v-3h-1zM5 22h3v1H5z"/>
+      <path fill="#ffb542" d="M5 14h5v1h3v1h-3v1H8v-1H6v-1H5Z"/>
+      <path fill="#ffdf78" d="M6 14h3v1H6z"/>
     </g>
-    <g id="stride">
-      <path fill="#192b38" d="M5 14h8v2h2v2h-4v-1h-1v-1H8v1H6v1H3v-3h2z"/>
-      <path fill="#426275" d="M5 15h3v1H5zm5 0h2v1h-2zm2 1h1v1h-1z"/>
+    <g id="boots">
+      <path d="M6 23h8v2h1v1h1v1h-5v-1h-1v-2H9v2H8v1H4v-2h1v-1h1z"/>
+      <path fill="#3e536b" d="M6 24h2v1H6zm5 0h2v1h-2z"/>
+    </g>
+    <g id="scarf">
+      <path d="M0 13h3v1h3v3H3v-1H1v-1H0z"/>
+      <path fill="#ffb542" d="M1 14h2v1h3v1H3v-1H1z"/>
+    </g>
+    <g id="support">
+      <path d="M13 18h3v1h2v1h2v1h3v1h5v2h-2v1h-7v-1h-3v-1h-3Z"/>
+      <path fill="#167375" d="M14 19h2v1h2v1h2v3h-1v-1h-3v-1h-2z"/>
+      <path fill="#37b39b" d="M15 20h2v1h2v1h-2v-1h-2z"/>
+      <path fill="#fff6df" d="M19 22h2v2h-2z"/>
+    </g>
+    <g id="palm">
+      <path d="M21 21h3v1h2v1h2v1h-2v1h-5z"/>
+      <path fill="#ffcb91" d="M22 22h2v1h3v1h-5z"/>
+    </g>
+    <g id="figure">
+      <use href="#boots"/><use href="#support"/><use href="#coat"/><use href="#head"/>
+      <use href="#earth" x="20" y="11"/><use href="#palm"/>
+    </g>
+    <!-- The lens and its handle move together, with a closer view on the final frame. -->
+    <g id="lens">
+      <path d="M1 7h3v3H3v1H2v1H1v1H0v1h-1v1h-3v-3h1v-1h1v-1h1V9h1V8h1Z"/>
+      <path fill="#ce772e" d="M1 8h1v2H1v1H0v1h-1v1h-1v1h-1v-2h1v-1h1v-1h1V9h1z"/>
+      <path fill="#ffcc65" d="M1 9h1v1H1zm-1 1h1v1H0zm-1 1h1v1h-1z"/>
+      <path d="M3 0h4v1h2v2h1v4H9v2H7v1H3V9H1V7H0V3h1V1h2Z"/>
+      <path fill="#f6ae43" d="M3 1h4v1h1v1h1v4H8v1H7v1H3V8H2V7H1V3h1V2h1z"/>
+      <path fill="#fff29c" d="M3 1h4v1H3zM1 3h1v3H1z"/>
+      <path fill="#224f67" d="M3 2h4v1h1v4H7v1H3V7H2V3h1z"/>
+      <path fill="#86d5e6" d="M3 3h4v4H3z"/>
+      <path fill="#e0fcff" d="M3 3h4v1H6v1H5v1H3z"/>
+      <path fill="#fff" d="M3 3h2v1H4v1H3z"/>
+    </g>
+    <g id="hand">
+      <path d="M0 1h1V0h3v1h1v3H4v1H0Z"/>
+      <path fill="#e89562" d="M1 1h3v3H1z"/>
+      <path fill="#ffdbab" d="M2 1h2v2H1V2h1Z"/>
+    </g>
+    <g id="arm">
+      <path d="M5 17h5v1h1v-1h3v5h-1v1H8v-1H6v-1H5z"/>
+      <path fill="#289e93" d="M6 18h3v1h3v2h-1v1H8v-1H6Z"/>
+      <path fill="#5ed7b1" d="M6 17h2v1h1v1H8v1H6Z"/>
+      <path fill="#f9ffef" d="M10 18h2v2h1v1h-2v-1h-1z"/>
+    </g>
+    <g id="star">
+      <path fill="#dfa03d" d="M2 0h1v2h2v1H3v2H2V3H0V2h2Z"/>
+      <path fill="#fff0a0" d="M2 2h1v1H2z"/>
     </g>
   </defs>
-  <!-- Standing -->
-  <use href="#head"/><use href="#body"/>
-  <path fill="#192b38" d="M6 14h6v2h1v2H9v-2H8v2H5v-2h1zm6-3h2v3h-2z"/>
-  <path fill="#426275" d="M6 15h2v2H6zm4 0h2v2h-2z"/>
-  <path fill="#ffd6a6" d="M6 12h2v2H6zm6 0h1v1h-1z"/>
-  <!-- Arms swing in opposite directions on each stride. -->
-  <g transform="translate(16 0)">
-    <use href="#stride"/><use href="#body"/><use href="#head" x="1"/>
-    <path fill="#192b38" d="M12 10h3v3h-3zm-9 2h4v3H3z"/>
-    <path fill="#fffdf2" d="M5 11h2v2H5zm7 0h1v1h-1z"/>
-    <path fill="#ffd6a6" d="M4 13h2v1H4zm9-2h1v1h-1z"/>
+  <!-- Resting -->
+  <use href="#scarf"/><use href="#figure"/><use href="#arm"/>
+  <use href="#lens" x="15" y="4"/><use href="#hand" x="10" y="15"/>
+  <!-- In motion -->
+  <g transform="translate(32 0)">
+    <use href="#scarf" y="-1"/><use href="#figure"/><use href="#arm"/>
+    <use href="#lens" x="15" y="5"/><use href="#hand" x="11" y="16"/>
   </g>
-  <g transform="translate(32 1)">
-    <use href="#body"/><use href="#head"/>
-    <path fill="#192b38" d="M6 14h6v2h1v1H8v-1H6z"/>
-    <path fill="#426275" d="M8 15h3v1H8z"/>
-    <path fill="#ffd6a6" d="M7 12h2v2H7z"/>
+  <!-- Reaching out -->
+  <g transform="translate(64 0)">
+    <use href="#scarf"/><use href="#figure"/><use href="#arm"/>
+    <path d="M12 18h6v4h-6Z"/><path fill="#25a38f" d="M11 19h5v2h-5Z"/>
+    <path fill="#fff" d="M14 19h1v2h-1Z"/>
+    <use href="#lens" x="18" y="8"/><use href="#hand" x="14" y="18"/>
   </g>
-  <g transform="translate(48 0)">
-    <use href="#stride"/><use href="#body"/><use href="#head" x="1"/>
-    <path fill="#192b38" d="M7 12h6v2H7z"/>
-    <path fill="#fffdf2" d="M7 11h2v2H7z"/>
-    <path fill="#ffd6a6" d="M9 11h2v2H9z"/>
-    <path fill="#426275" d="M6 15h2v1H6z"/>
+  <!-- Looking closer -->
+  <g transform="translate(96 0)">
+    <use href="#scarf" y="1"/><use href="#figure"/><use href="#arm"/>
+    <path d="M11 18h5v1h3v1h2v4h-4v-1h-3v-1h-3Z"/>
+    <path fill="#21a490" d="M10 19h5v1h3v2h-3v-1h-5z"/>
+    <path fill="#fff" d="M16 20h1v2h-1Z"/>
+    <g transform="translate(19 9) scale(1.2)">
+      <use href="#lens"/>
+      <path fill="#168ac3" d="M3 2h4v1h1v4H7v1H3V7H2V3h1z"/>
+      <path fill="#a5df6d" d="M3 2h3v1h1v1H5v1H4v1H2V3h1z"/>
+      <path fill="#fff" d="M3 2h2v1H3zM2 3h1v1H2z"/>
+    </g>
+    <use href="#hand" x="15" y="20"/><use href="#star" x="26" y="4"/>
   </g>
 </svg>

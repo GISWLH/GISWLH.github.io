@@ -142,13 +142,14 @@
   effects.setAttribute('aria-hidden', 'true');
   companion.className = 'companion';
   effects.append(companion);
-  let lastX, settle;
+  let settle, inspect;
 
   function hideCompanion() {
     clearTimeout(settle);
+    clearTimeout(inspect);
+    companion.className = 'companion';
     effects.remove();
     effects.replaceChildren(companion);
-    lastX = undefined;
   }
 
   function followPointer(event) {
@@ -161,30 +162,29 @@
     const click = event.type === 'pointerup';
     if (click && (event.button !== 0 || !window.getSelection().isCollapsed)) return;
 
-    const right = x < innerWidth - 58;
-    const left = Math.round(x + (right ? 20 : -52));
-    const top = Math.round(y + (y < 52 ? 20 : -44));
+    // Keep the globe next to the pointer, even as the figure switches sides.
+    const width = 64, height = 56;
+    const right = x < innerWidth - width - 24;
+    const left = Math.round(x + (right ? 16 : -width - 16));
+    const top = Math.round(y + (y < height + 16 ? 22 : -height - 9));
     companion.style.transform = 'translate(' + left + 'px,' + top + 'px)';
     companion.classList.remove('reading');
-    companion.classList.toggle('walking', !click && lastX !== undefined);
-    if (lastX === undefined || Math.abs(x - lastX) > 1) {
-      companion.classList.toggle('left', lastX === undefined ? right : x < lastX);
-    }
-    lastX = x;
+    companion.classList.toggle('moving', !click);
+    companion.classList.toggle('left', right);
     if (!effects.isConnected) document.body.append(effects);
     clearTimeout(settle);
     settle = setTimeout(() => {
-      companion.classList.remove('walking');
-      companion.classList.toggle('left', right);
-      const under = document.elementFromPoint(left + 16, top + 18);
+      companion.classList.remove('moving');
+      const under = document.elementFromPoint(left + width / 2, top + height / 2);
       if (under?.closest('p, h1, h2, h3, h4, a, button, li, summary, select, .tools, footer')) {
         companion.classList.add('reading');
       }
     }, 180);
 
     if (!click) return;
-    companion.animate([{translate: '0 0'}, {translate: '0 -8px'}, {translate: '0 0'}],
-      {duration: 300, easing: 'steps(6)'});
+    companion.classList.add('inspecting');
+    clearTimeout(inspect);
+    inspect = setTimeout(() => companion.classList.remove('inspecting'), 950);
     const pixel = document.createElement('i');
     pixel.className = 'burst';
     pixel.style.left = Math.round(x - 2) + 'px';

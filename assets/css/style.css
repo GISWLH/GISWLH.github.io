@@ -224,19 +224,21 @@ footer {padding-block: 26px 42px}
   a[href], button, summary, select {cursor: url("../img/cursor-hand.svg") 11 3, pointer}
 }
 .pointer-fx {position: fixed; inset: 0; z-index: 6; overflow: hidden; pointer-events: none; user-select: none}
-.companion {position: absolute; top: 0; left: 0; transition: transform .16s ease-out}
+.companion {position: absolute; top: 0; left: 0; transition: transform .17s ease-out}
 .companion::before {
-  content: ""; display: block; width: 32px; height: 36px;
-  background: url("../img/cursor-companion.svg") 0 0 / 128px 36px no-repeat;
+  content: ""; display: block; width: 64px; height: 56px;
+  background: url("../img/cursor-companion.svg?v=2") 0 0 / 400% 100% no-repeat;
   filter: drop-shadow(1px 0 white) drop-shadow(-1px 0 white) drop-shadow(0 1px white) drop-shadow(0 -1px white);
 }
 .companion.left::before {transform: scaleX(-1)}
-.companion.walking::before {animation: walk .44s steps(1) infinite}
+.companion.moving::before {background-position-x: 33.333%; animation: glide .55s steps(2) infinite alternate}
+.companion.inspecting::before {animation: inspect .95s steps(1)}
 .companion.reading {opacity: .18; transition: opacity .35s ease 1.2s}
-@keyframes walk {
-  0% {background-position-x: -32px}
-  25%, 75% {background-position-x: -64px}
-  50% {background-position-x: -96px}
+@keyframes glide {to {translate: 0 -3px}}
+@keyframes inspect {
+  0%, 88% {background-position-x: 0}
+  12%, 74% {background-position-x: 66.667%}
+  26% {background-position-x: 100%}
 }
 .pointer-fx .burst {position: absolute; width: 4px; height: 4px; animation: scatter .38s steps(6) forwards}
 @keyframes scatter {
