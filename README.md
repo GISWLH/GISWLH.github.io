@@ -9,10 +9,10 @@
 ## 页面内容
 
 - 水文与气候研究方向，包括次季节至季节预测、GRACE、蒸散发及物理约束模型。
-- 代表论文、论文列表及相关外部链接。
-- 开源项目卡片、个人履历与联系方式。
-- 获奖展示：AI4Climate 2026 最佳气候解决方案奖与 2026“妈祖”全球数智创新伙伴，含现场照片（点击放大）与官方报道链接，图片位于 `assets/img/awards`。
-- 杂志封面式首页、多平台链接，以及可悬停读数的海温距平示意图。
+- 首页展示个人照片、研究简介、常用学术链接和像素山水插画。
+- 论文默认显示最近 6 条，可查看全部记录，按署名、期刊和文献类型筛选，或展开期刊指标及来源。
+- 开源项目包括中科苍龙、WeatherAI 和 Transformer_GRACE。
+- 履历收录教育经历、获奖与官方报道、学术报告、服务及证书。页末提供联系方式。
 
 ## 文件组织
 
@@ -20,8 +20,8 @@
 | --- | --- |
 | [index.html](index.html) | 页面结构、中英文文案和学术内容 |
 | [assets/css/style.css](assets/css/style.css) | 页面布局、配色与响应式样式 |
-| [assets/js/main.js](assets/js/main.js) | 页面交互逻辑与海温示意图绘制 |
-| [assets/img](assets/img) | 头像、图标、分享图和海陆掩膜 |
+| [assets/js/main.js](assets/js/main.js) | 语言切换、导航、论文筛选和复制功能 |
+| [assets/img](assets/img) | 个人照片、像素山水图、图标与分享图 |
 | [robots.txt](robots.txt)、[sitemap.xml](sitemap.xml) | 搜索引擎抓取入口 |
 
 ## 本地预览与维护
@@ -32,10 +32,10 @@
 python -m http.server 8000
 ```
 
-在浏览器打开 `http://localhost:8000`。修改学术内容时同时检查中英文文案；更新链接后检查导航、论文链接、项目卡片和移动端布局。站点根目录保留 `.nojekyll`，用于直接提供静态资源。
+在浏览器打开 `http://localhost:8000`。修改学术内容时同时检查中英文文案和论文统计。更新链接后检查导航、论文链接、开源项目和移动端布局。站点根目录保留 `.nojekyll`，用于直接提供静态资源。
 
 <!-- readme-visual-refresh:additional-result -->
-## Project output preview
+## 历史版本预览
 
 ![已部署个人学术网站的实际浏览器截图，展示论文列表、年份分类与论文链接；截图于2026年10月17日取得。](assets/readme/additional-result.png)
 
