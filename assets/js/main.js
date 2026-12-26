@@ -599,16 +599,7 @@
         'W':[0x7f,0x20,0x18,0x20,0x7f], 'X':[0x63,0x14,0x08,0x14,0x63],
         'Y':[0x03,0x04,0x78,0x04,0x03], 'Z':[0x61,0x51,0x49,0x45,0x43]
       };
-      var items = [
-        'SCIENCE',
-        'NATURE GEOSCIENCE',
-        'NATIONAL SCIENCE REVIEW',
-        'ADVANCED SCIENCE',
-        'REMOTE SENSING OF ENVIRONMENT',
-        'HYDROLOGY AND EARTH SYSTEM SCIENCES',
-        'JOURNAL OF HYDROLOGY',
-        'AGRICULTURAL AND FOREST METEOROLOGY'
-      ];
+      var items = document.querySelectorAll('.press li');
       var cols = [], colColors = [];
       var palette = ['#E11D48', '#0284C7', '#0D9488', '#D97706', '#16A34A', '#7C3AED', '#0284C7', '#0D9488'];
       function pushSpace(n) { for (var i = 0; i < n; i++) { cols.push(0); colColors.push('#0D9488'); } }
@@ -622,7 +613,7 @@
         }
       }
       items.forEach(function (it, idx) {
-        writeWord(it, palette[idx % palette.length]);
+        writeWord(it.textContent.trim(), palette[idx % palette.length]);
         pushSpace(4); writeWord('●', '#EAB308'); pushSpace(4);
       });
 
